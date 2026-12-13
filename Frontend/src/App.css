@@ -1,0 +1,385 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Cyber Aurora Background */
+.aurora-app {
+  height: 100%;
+  width: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: #f4f4f5;
+  background-color: #09090b;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(139, 92, 246, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(79, 70, 229, 0.1), transparent 50%);
+}
+
+/* Top Studio Header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.75rem;
+  background: rgba(17, 17, 24, 0.85);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.aurora-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+}
+
+.brand-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #e9d5ff, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.aurora-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  color: #a5f3fc;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+}
+
+/* Split Workspace */
+main.workspace {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+}
+
+main.workspace .left,
+main.workspace .right {
+  height: 100%;
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Left Editor Pane */
+main.workspace .left {
+  position: relative;
+  background: rgba(15, 15, 22, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.08);
+}
+
+main.workspace .left:focus-within {
+  border-color: rgba(6, 182, 212, 0.65);
+  box-shadow: 0 0 26px rgba(6, 182, 212, 0.14);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.1rem;
+  background: rgba(24, 24, 36, 0.85);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  flex-shrink: 0;
+}
+
+.pane-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e4e4e7;
+}
+
+.lang-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  width: 100%;
+  margin: 0;
+  border-radius: 0.5rem;
+}
+
+.code {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  cursor: text;
+  padding-bottom: 4.5rem;
+}
+
+.code textarea {
+  outline: none;
+  caret-color: #22d3ee;
+}
+
+/* Primary Cyber Aurora CTA Button */
+main.workspace .left .review {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 10;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  background: linear-gradient(135deg, #7c3aed 0%, #0891b2 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.6rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 6px 20px rgba(8, 145, 178, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+main.workspace .left .review:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+}
+
+main.workspace .left .review:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+main.workspace .left .review:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Right Review Pane */
+main.workspace .right {
+  background: rgba(18, 18, 28, 0.9);
+  border: 1px solid rgba(6, 182, 212, 0.32);
+  box-shadow: 0 0 28px rgba(6, 182, 212, 0.08);
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 0.38rem 0.8rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  background: rgba(30, 27, 50, 0.9);
+  color: #e9d5ff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.action-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: rgba(6, 182, 212, 0.6);
+  color: #ffffff;
+}
+
+.apply-btn {
+  padding: 0.38rem 0.85rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  background: linear-gradient(135deg, #0d9488, #06b6d4);
+  color: #041316;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.apply-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Independent Scrollable Review Body */
+.right-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.2rem 1.45rem;
+  text-align: left;
+  color: #e4e4e7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.65;
+}
+
+.right-content h1,
+.right-content h2,
+.right-content h3,
+.right-content p,
+.right-content ul,
+.right-content ol {
+  margin-bottom: 0.75rem;
+}
+
+.right-content h1,
+.right-content h2,
+.right-content h3 {
+  color: #a5f3fc;
+}
+
+.right-content strong {
+  color: #ddd6fe;
+}
+
+.right-content ul,
+.right-content ol {
+  padding-left: 1.25rem;
+}
+
+.right-content code {
+  background: rgba(139, 92, 246, 0.18);
+  color: #67e8f9;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  padding: 0.15rem 0.38rem;
+  border-radius: 0.3rem;
+  font-family: "Fira code", "Fira Mono", monospace;
+  font-size: 0.86em;
+}
+
+.fixed-code-wrapper {
+  background: #07070c;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 0.65rem;
+  overflow-x: auto;
+}
+
+.placeholder-msg {
+  color: #a1a1aa;
+  font-size: 0.92rem;
+}
+
+/* Custom Aurora Scrollbars */
+.code::-webkit-scrollbar,
+.right-content::-webkit-scrollbar,
+.fixed-code-wrapper::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.code::-webkit-scrollbar-track,
+.right-content::-webkit-scrollbar-track,
+.fixed-code-wrapper::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.5);
+}
+
+.code::-webkit-scrollbar-thumb,
+.right-content::-webkit-scrollbar-thumb,
+.fixed-code-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+  border-radius: 999px;
+}
+
+.code::-webkit-scrollbar-thumb:hover,
+.right-content::-webkit-scrollbar-thumb:hover,
+.fixed-code-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.65);
+}
+
+/* ADDED FOR MOBILE & TABLET RESPONSIVENESS (below 992px) */
+@media (max-width: 991.98px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .aurora-app {
+    height: auto;
+    min-height: 100vh;
+    padding: 0.75rem;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  main.workspace {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0.9rem;
+  }
+
+  main.workspace .left,
+  main.workspace .right {
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 360px;
+  }
+
+  .code {
+    min-height: 260px;
+    padding-bottom: 4rem;
+  }
+
+  .right-content {
+    min-height: 260px;
+    max-height: 60vh;
+    padding: 1rem;
+  }
+  
+
+}
